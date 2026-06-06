@@ -1,0 +1,19 @@
+<form action="/create" method="POST">
+  <label for="firstName">First Name: </label>
+  <input type="text" name="firstName" id="firstName" required>
+  <label for="lastName">Last Name: </label>
+  <input type="text" name="lastName" id="lastName" required>
+  <label for="email">Email: </label>
+  <input type="email" name="email" id="email" required>
+  <label for="age">Age (Optional):</label>
+  <input 
+    type="number" 
+    id="age" 
+    name="age" 
+    min="18" 
+    max="120" 
+    placeholder="e.g. 25" >
+  <label for="bio">Bio (Optional):</label>
+  <textarea id="bio" name="bio" rows="5" cols="40" placeholder="Tell us about yourself..."></textarea>
+  <button type="submit">Submit</button>
+</form>
