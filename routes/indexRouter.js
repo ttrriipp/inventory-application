@@ -14,8 +14,6 @@ router.get("/", async (req, res) => {
     return group;
   }, {});
 
-  console.log(groupedRecipes);
-
   res.render("index", {
     title: "Coffee Shop Inventory",
     ingredients: ingredients,

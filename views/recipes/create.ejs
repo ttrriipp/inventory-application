@@ -6,15 +6,23 @@
 <body>
   <h1><%= title %></h1>
   <%- include("../partials/errors") %>
-  <form action="/menu-items/create" method="POST">
-    <label for="name">Name: </label>
-    <input type="text" name="name" id="name" required>
+  <form action="/recipes/create" method="POST">
+    <label for="menu_item">Menu item: </label>
+    <select id="menu_item" name="menu_item_id">
+      <% menuItems.forEach((item)=> { %>
+        <option value="<%= item.id %>"><%= item.name %></option>
+      <% }) %>
+    </select>
     <br>
-    <label for="category">Category: </label>
-    <input type="text" name="category" id="category">
+    <label for="ingredient">Ingredient: </label>
+    <select id="ingredient" name="ingredient_id">
+      <% ingredients.forEach((ingredient)=> { %>
+        <option value="<%= ingredient.id %>"><%= ingredient.name %></option>
+      <% }) %>
+    </select>
     <br>
-    <label for="base_price">Base price: </label>
-    <input type="number" name="base_price" id="base_price" min=0>
+    <label for="amount_required">Amount required: </label>
+    <input type="number" name="amount_required" id="amount_required" min=0>
     <br>
     <button type="submit">Submit</button>
   </form>

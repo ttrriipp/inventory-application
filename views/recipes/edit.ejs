@@ -6,28 +6,27 @@
 <body>
   <h1><%= title %></h1>
   <%- include("../partials/errors") %>
-  <form action="/ingredients/<%= ingredient.id %>/edit" method="POST">
-    <label for="name">Name: </label>
-    <input type="text" name="name" id="name" value="<%= ingredient.name %>" required>
+  <form action="/recipes/<%= recipe.id%>/edit" method="POST">
+    <label for="menu_item">Menu item: </label>
+    <select id="menu_item" name="menu_item_id">
+      <% menuItems.forEach((item)=> { %>
+        <option value="<%= item.id %>" <% if (item.id === recipe.menu_item_id) { %>selected<% } %>><%= item.name %></option>
+      <% }) %>
+    </select>
     <br>
-    <label for="category">Category: </label>
-    <input type="text" name="category" id="category" value="<%= ingredient.category %>">
+    <label for="ingredient">Ingredient: </label>
+    <select id="ingredient" name="ingredient_id">
+      <% ingredients.forEach((ingredient)=> { %>
+        <option value="<%= ingredient.id %>" <% if (ingredient.id === recipe.ingredient_id) { %>selected<% } %>><%= ingredient.name %></option>
+      <% }) %>
+    </select>
     <br>
-    <label for="quantity_in_stock">Quantity in stock: </label>
-    <input type="number" name="quantity_in_stock" id="quantity_in_stock" min=0 value="<%= ingredient.quantity_in_stock %>">
+    <label for="amount_required">Amount required: </label>
+    <input type="number" name="amount_required" id="amount_required" min=0 step="any" value=<%= recipe.amount_required %>>
     <br>
-    <label for="unit_of_measurement">Unit of measurement: </label>
-    <input type="text" name="unit_of_measurement" id="unit_of_measurement" value="<%= ingredient.unit_of_measurement %>">
-    <br>
-    <label for="alert_treshold">Alert treshold: </label>
-    <input type="number" name="alert_treshold" id="alert_treshold" min=0 value="<%= ingredient.alert_treshold %>">
-    <br>
-    <label for="cost_per_unit">Cost per unit: </label>
-    <input type="number" name="cost_per_unit" id="cost_per_unit" min=0 required step="any" value="<%= ingredient.cost_per_unit %>">
-    <br>
-
     <button type="submit">Submit</button>
   </form>
   <a href="/">Back to home</a>
 </body>
 </html>
+

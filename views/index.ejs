@@ -4,6 +4,7 @@
   </head>
   <body>
   <h1><%- title %></h1>
+  <%- include("./partials/errors") %>
 
     <div>
       <div style="display: flex; align-items: center; justify-content: space-around;">
@@ -97,8 +98,8 @@
               <td><%= recipe.ingredient_name %></td>
               <td><%= `${recipe.amount_required} ${recipe.unit_of_measurement}` %></td>
               <td>
-                <a href="recipe/<%= recipe.id %>/edit">Edit</a>
-                <form action="/menu-items/delete" method="POST"onsubmit="return confirm('Are you sure you want to delete this item? This action cannot be undone.');">
+                <a href="recipes/<%= recipe.id %>/edit">Edit</a>
+                <form action="/recipes/delete" method="POST"onsubmit="return confirm('Are you sure you want to delete this item? This action cannot be undone.');">
                   <input type="hidden" name="itemId" value=<%= recipe.id %>>
                   <button type="submit">Delete</button>
                 </form>

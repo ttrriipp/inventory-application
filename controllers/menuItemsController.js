@@ -8,7 +8,7 @@ const validateMenuItems = [
     .notEmpty()
     .withMessage("Base price is required")
     .isFloat({ min: 0 })
-    .withMessage("Quantity in stock must be positive number"),
+    .withMessage("Base price must be positive number"),
   body("category")
     .optional({ values: "falsy" })
     .trim()
@@ -27,7 +27,6 @@ const createMenuItemsPost = [
     if (!errors.isEmpty()) {
       return res.status(400).render("menu-items/create", {
         title: "Add Menu Items",
-        item: req.body,
         errors: errors.array(),
       });
     }
