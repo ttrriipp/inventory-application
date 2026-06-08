@@ -1,4 +1,4 @@
-const pool = require("./pool");
+const pool = require("../pool");
 
 async function getAllIngredients() {
   const { rows } = await pool.query("SELECT * FROM ingredients");
@@ -13,13 +13,17 @@ async function getIngredient(id) {
 }
 
 async function insertIngredient(ingredient) {
+  // get the columns of the ingredient except the id
   const ingredientFields = Object.keys(ingredient).filter(
     (value) => value !== "id",
   );
   const columns = ingredientFields.join(", ");
+
+  // get an array of values for the dependency of query
   const { id, ...ingredientValues } = ingredient;
   const ingredientValuesArray = Object.values(ingredientValues);
 
+  // dynamically add placeholders based on the length of the array
   const placeholders = ingredientValuesArray
     .map((_, i) => `$${i + 1}`)
     .join(", ");

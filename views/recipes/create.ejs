@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+<body>
+  <h1><%= title %></h1>
+  <%- include("../partials/errors") %>
+  <form action="/menu-items/create" method="POST">
+    <label for="name">Name: </label>
+    <input type="text" name="name" id="name" required>
+    <br>
+    <label for="category">Category: </label>
+    <input type="text" name="category" id="category">
+    <br>
+    <label for="base_price">Base price: </label>
+    <input type="number" name="base_price" id="base_price" min=0>
+    <br>
+    <button type="submit">Submit</button>
+  </form>
+  <a href="/">Back to home</a>
+</body>
+</html>

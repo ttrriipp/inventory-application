@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+<body>
+  <h1><%= title %></h1>
+  <%- include("../partials/errors") %>
+  <form action="/ingredients/<%= ingredient.id %>/edit" method="POST">
+    <label for="name">Name: </label>
+    <input type="text" name="name" id="name" value="<%= ingredient.name %>" required>
+    <br>
+    <label for="category">Category: </label>
+    <input type="text" name="category" id="category" value="<%= ingredient.category %>">
+    <br>
+    <label for="quantity_in_stock">Quantity in stock: </label>
+    <input type="number" name="quantity_in_stock" id="quantity_in_stock" min=0 value="<%= ingredient.quantity_in_stock %>">
+    <br>
+    <label for="unit_of_measurement">Unit of measurement: </label>
+    <input type="text" name="unit_of_measurement" id="unit_of_measurement" value="<%= ingredient.unit_of_measurement %>">
+    <br>
+    <label for="alert_treshold">Alert treshold: </label>
+    <input type="number" name="alert_treshold" id="alert_treshold" min=0 value="<%= ingredient.alert_treshold %>">
+    <br>
+    <label for="cost_per_unit">Cost per unit: </label>
+    <input type="number" name="cost_per_unit" id="cost_per_unit" min=0 required step="any" value="<%= ingredient.cost_per_unit %>">
+    <br>
+
+    <button type="submit">Submit</button>
+  </form>
+  <a href="/">Back to home</a>
+</body>
+</html>

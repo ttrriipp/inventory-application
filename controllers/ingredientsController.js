@@ -43,7 +43,6 @@ const createIngredientsPost = [
     if (!errors.isEmpty()) {
       return res.status(400).render("ingredients/create", {
         title: "Add Ingredient",
-        ingredient: req.body,
         errors: errors.array(),
       });
     }

@@ -9,9 +9,13 @@ app.use(express.urlencoded({ extended: true }));
 
 const indexRouter = require("./routes/indexRouter");
 const ingredientsRouter = require("./routes/ingredientsRouter");
+const menuItemsRouter = require("./routes/menuItemsRouter");
+const recipesRouter = require("./routes/recipesRouter");
 
 app.use("/", indexRouter);
 app.use("/ingredients", ingredientsRouter);
+app.use("/menu-items", menuItemsRouter);
+app.use("/recipes", recipesRouter);
 
 const PORT = 3000;
 app.listen(PORT, (error) => {
