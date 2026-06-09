@@ -53,10 +53,20 @@ async function deleteIngredient(id) {
   await pool.query("DELETE FROM ingredients WHERE id = $1", [id]);
 }
 
+async function isIngredientBeingUsed(id) {
+  const { rows } = await pool.query(
+    "SELECT * FROM recipes WHERE ingredient_id = $1",
+    [id],
+  );
+  if (rows) return true;
+  else return false;
+}
+
 module.exports = {
   getAllIngredients,
   getIngredient,
   insertIngredient,
   updateIngredient,
   deleteIngredient,
+  isIngredientBeingUsed,
 };

@@ -77,6 +77,10 @@ const updateIngredientsPost = [
 ];
 
 async function deleteIngredientPost(req, res) {
+  if (db.isIngredientBeingUsed(req.body.ingredientId)) {
+    throw new Error("cannot delete ingredient being used in recipe");
+  }
+
   await db.deleteIngredient(req.body.ingredientId);
   res.redirect("/");
 }

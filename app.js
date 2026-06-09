@@ -17,6 +17,11 @@ app.use("/ingredients", ingredientsRouter);
 app.use("/menu-items", menuItemsRouter);
 app.use("/recipes", recipesRouter);
 
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.send(err.message);
+});
+
 const PORT = 3000;
 app.listen(PORT, (error) => {
   if (error) {

@@ -61,6 +61,10 @@ const updateMenuItemsPost = [
 ];
 
 async function deleteMenuItemPost(req, res) {
+  if (db.isMenuItemBeingUsed(req.body.itemId)) {
+    throw new Error("cannot delete menu item being used in recipe");
+  }
+
   await db.deleteMenuItem(req.body.itemId);
   res.redirect("/");
 }

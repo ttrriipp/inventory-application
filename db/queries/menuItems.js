@@ -41,10 +41,20 @@ async function deleteMenuItem(id) {
   await pool.query("DELETE FROM menu_items WHERE id = $1", [id]);
 }
 
+async function isMenuItemBeingUsed(id) {
+  const { rows } = await pool.query(
+    "SELECT * FROM recipes WHERE menu_item_id = $1",
+    [id],
+  );
+  if (rows) return true;
+  else return false;
+}
+
 module.exports = {
   getAllMenuItems,
   getMenuItem,
   insertMenuItem,
   updateMenuItem,
   deleteMenuItem,
+  isMenuItemBeingUsed,
 };
