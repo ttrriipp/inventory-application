@@ -49,7 +49,7 @@ const updateMenuItemsPost = [
     const errors = validationResult(req);
     const item = await db.getMenuItem(req.params.id);
     if (!errors.isEmpty()) {
-      return res.status(400).render("ingredients/edit", {
+      return res.status(400).render("menu-items/edit", {
         title: "Edit Menu Item",
         item: item,
         errors: errors.array(),

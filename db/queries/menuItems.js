@@ -31,7 +31,7 @@ async function insertMenuItem(item) {
 
 async function updateMenuItem(item) {
   await pool.query(
-    "UPDATE menu_items SET name = $1, base_price = $2, category = $3, " +
+    "UPDATE menu_items SET name = $1, base_price = $2, category = $3 " +
       "WHERE id = $4",
     [item.name, item.base_price, item.category, item.id],
   );
